@@ -1,6 +1,5 @@
 import { useScrollAnimation, useStaggeredAnimation } from '../hooks/useScrollAnimation';
 import './Batches.css';
-import './Batches.css';
 
 export default function Batches() {
   const batches = [

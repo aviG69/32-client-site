@@ -9,8 +9,15 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: var(--space-20) 0;
+  padding: var(--space-20) 0 var(--space-24);
   overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  .alumni-hero {
+    min-height: auto;
+    padding: var(--space-16) 0 var(--space-20);
+  }
 }
 
 .alumni-hero .container {

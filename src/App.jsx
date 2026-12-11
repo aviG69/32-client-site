@@ -5,6 +5,8 @@ import Home from "./pages/Home";
 import Batches from "./pages/Batches";
 import Apply from "./pages/Apply";
 import Alumni from "./pages/Alumni";
+import Privacy from "./pages/Privacy";
+import Terms from "./pages/Terms";
 import { PageTransitionWrapper } from './components/PageTransitions';
 import './App.css';
 
@@ -20,6 +22,8 @@ function App() {
               <Route path="/batches" element={<Batches />} />
               <Route path="/apply" element={<Apply />} />
               <Route path="/alumni" element={<Alumni />} />
+              <Route path="/privacy" element={<Privacy />} />
+              <Route path="/terms" element={<Terms />} />
             </Routes>
           </PageTransitionWrapper>
         </main>

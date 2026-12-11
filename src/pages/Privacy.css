@@ -1,0 +1,238 @@
+/* ========================================
+   PRIVACY POLICY PAGE - APPLE STYLE
+   ======================================== */
+
+/* ----- Policy Hero ----- */
+.policy-hero {
+  position: relative;
+  min-height: 50vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-20) 0 var(--space-24);
+  overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  .policy-hero {
+    min-height: auto;
+    padding: var(--space-16) 0 var(--space-20);
+  }
+}
+
+.policy-hero .container {
+  position: relative;
+  z-index: 2;
+}
+
+.policy-hero .hero-content {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.policy-hero .hero-badge {
+  display: inline-block;
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  color: var(--color-accent-blue);
+  background: rgba(0, 113, 227, 0.1);
+  border-radius: var(--radius-full);
+  margin-bottom: var(--space-6);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity var(--duration-slow) var(--ease-out),
+              transform var(--duration-slow) var(--ease-out);
+}
+
+.policy-hero.is-visible .hero-content .hero-badge {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.policy-hero .hero-title {
+  font-size: clamp(var(--text-4xl), 5vw, var(--text-7xl));
+  font-weight: var(--font-bold);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-6);
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity var(--duration-slower) var(--ease-out),
+              transform var(--duration-slower) var(--ease-out);
+}
+
+.policy-hero.is-visible .hero-content .hero-title {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.policy-hero .hero-highlight {
+  background: linear-gradient(135deg, var(--color-accent-blue) 0%, #0a84ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.policy-hero .hero-subtitle {
+  font-size: clamp(var(--text-lg), 2vw, var(--text-xl));
+  font-weight: var(--font-regular);
+  line-height: var(--leading-relaxed);
+  color: var(--color-text-secondary);
+  max-width: 600px;
+  margin: 0 auto;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity var(--duration-slower) var(--ease-out) 100ms,
+              transform var(--duration-slower) var(--ease-out) 100ms;
+}
+
+.policy-hero.is-visible .hero-content .hero-subtitle {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.policy-hero .hero-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.policy-hero .bg-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg,
+    rgba(0, 113, 227, 0.03) 0%,
+    transparent 50%,
+    rgba(16, 185, 129, 0.03) 100%);
+}
+
+/* ----- Policy Section ----- */
+.policy-section {
+  background: var(--color-bg-primary);
+  padding-bottom: var(--space-24);
+}
+
+.policy-content {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+}
+
+.policy-title {
+  font-size: var(--text-3xl);
+  font-weight: var(--font-bold);
+  margin-bottom: var(--space-2);
+  color: var(--color-text-primary);
+}
+
+.policy-date {
+  font-size: var(--text-base);
+  color: var(--color-text-tertiary);
+  margin-bottom: var(--space-10);
+}
+
+.policy-section-block {
+  margin-bottom: var(--space-10);
+  padding-bottom: var(--space-8);
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.policy-section-block:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.policy-section-block h3 {
+  font-size: var(--text-xl);
+  font-weight: var(--font-semibold);
+  margin-bottom: var(--space-4);
+  color: var(--color-text-primary);
+}
+
+.policy-section-block p {
+  font-size: var(--text-base);
+  line-height: var(--leading-relaxed);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-4);
+}
+
+.policy-section-block p:last-child {
+  margin-bottom: 0;
+}
+
+.policy-section-block ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.policy-section-block li {
+  position: relative;
+  padding-left: var(--space-6);
+  margin-bottom: var(--space-3);
+  font-size: var(--text-base);
+  line-height: var(--leading-relaxed);
+  color: var(--color-text-secondary);
+}
+
+.policy-section-block li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-accent-blue);
+}
+
+.policy-section-block a {
+  color: var(--color-accent-blue);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.policy-section-block a:hover {
+  color: var(--color-text-link-hover);
+}
+
+.policy-contact {
+  font-style: normal;
+  line-height: var(--leading-relaxed);
+  color: var(--color-text-secondary);
+}
+
+.policy-contact a {
+  color: var(--color-accent-blue);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ----- Reveal Animation ----- */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity var(--duration-slower) var(--ease-out),
+              transform var(--duration-slower) var(--ease-out);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ----- Reduced Motion ----- */
+@media (prefers-reduced-motion: reduce) {
+  .policy-hero .hero-badge,
+  .policy-hero .hero-title,
+  .policy-hero .hero-subtitle,
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

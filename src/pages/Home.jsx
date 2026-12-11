@@ -10,6 +10,9 @@ export default function Home() {
   // About section
   const [aboutRef, aboutVisible] = useScrollAnimation({ triggerOnce: true });
   
+  // Quote section
+  const [quoteRef, quoteVisible] = useScrollAnimation({ triggerOnce: true });
+  
   // Teachers section
   const [teachersRef, teachersVisible] = useScrollAnimation({ triggerOnce: true });
   const [teachersContainerRef, teacherItemsVisible] = useStaggeredAnimation(2, { 
@@ -93,8 +96,8 @@ export default function Home() {
       <section className="quote-section" aria-labelledby="quote-title">
         <div className="container">
           <div 
-            ref={aboutRef}
-            className={`quote-card ${aboutVisible ? 'is-visible' : ''}`}
+            ref={quoteRef}
+            className={`quote-card ${quoteVisible ? 'is-visible' : ''}`}
           >
             <blockquote>
               <svg className="quote-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
