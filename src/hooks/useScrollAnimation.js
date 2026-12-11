@@ -47,10 +47,19 @@ export function useScrollAnimation(options = {}) {
 
     observer.observe(element);
 
+    // Fallback: make visible after 2 seconds if not animated (prevents invisible content on slow/localhost)
+    const fallbackTimeout = setTimeout(() => {
+      if (!isVisible && !hasAnimated) {
+        setIsVisible(true);
+        if (triggerOnce) setHasAnimated(true);
+      }
+    }, 2000);
+
     return () => {
       observer.disconnect();
+      clearTimeout(fallbackTimeout);
     };
-  }, [threshold, rootMargin, triggerOnce, delay, hasAnimated]);
+  }, [threshold, rootMargin, triggerOnce, delay, hasAnimated, isVisible]);
 
   return [ref, isVisible];
 }
@@ -96,8 +105,19 @@ export function useStaggeredAnimation(itemCount, options = {}) {
 
     observer.observe(container);
 
+    // Fallback: make all items visible after 2.5 seconds
+    const fallbackTimeout = setTimeout(() => {
+      if (!hasAnimated) {
+        const allItems = new Set();
+        for (let i = 0; i < itemCount; i++) allItems.add(i);
+        setVisibleItems(allItems);
+        if (triggerOnce) setHasAnimated(true);
+      }
+    }, 2500);
+
     return () => {
       observer.disconnect();
+      clearTimeout(fallbackTimeout);
     };
   }, [threshold, rootMargin, triggerOnce, staggerDelay, initialDelay, itemCount, hasAnimated]);
 

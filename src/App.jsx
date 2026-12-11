@@ -15,7 +15,7 @@ function App() {
     <BrowserRouter>
       <div className="app-content">
         <Navbar />
-        <main id="main-content" style={{ minHeight: 'calc(100vh - 52px)' }}>
+        <main id="main-content">
           <PageTransitionWrapper>
             <Routes>
               <Route path="/" element={<Home />} />
