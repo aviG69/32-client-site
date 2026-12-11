@@ -65,7 +65,6 @@ export default function Apply() {
   };
 
   const validateForm = () => {
-    const newErrors = {};
     let isValid = true;
     Object.keys(initialForm).forEach((key) => {
       const fieldValid = validateField(key, form[key]);
@@ -99,7 +98,7 @@ export default function Apply() {
       } else {
         setStatus("error");
       }
-    } catch (err) {
+    } catch {
       setStatus("error");
     } finally {
       setLoading(false);

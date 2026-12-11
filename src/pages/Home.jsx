@@ -8,20 +8,20 @@ export default function Home() {
   const [heroContentRef, heroContentVisible] = useScrollAnimation({ delay: 200, triggerOnce: true });
   
   // About section
-  const [aboutRef, aboutVisible] = useScrollAnimation({ triggerOnce: true });
+  const [aboutRef] = useScrollAnimation({ triggerOnce: true });
   
   // Quote section
   const [quoteRef, quoteVisible] = useScrollAnimation({ triggerOnce: true });
   
   // Teachers section
-  const [teachersRef, teachersVisible] = useScrollAnimation({ triggerOnce: true });
+  const [teachersRef] = useScrollAnimation({ triggerOnce: true });
   const [teachersContainerRef, teacherItemsVisible] = useStaggeredAnimation(2, { 
     staggerDelay: 150, 
     triggerOnce: true 
   });
   
   // Location section
-  const [locationRef, locationVisible] = useScrollAnimation({ triggerOnce: true });
+  const [locationRef] = useScrollAnimation({ triggerOnce: true });
   
   // Social section
   const [socialRef, socialVisible] = useScrollAnimation({ triggerOnce: true });

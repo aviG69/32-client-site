@@ -3,7 +3,8 @@ import './Terms.css';
 
 export default function Terms() {
   const [heroRef, heroVisible] = useScrollAnimation({ triggerOnce: true });
-  const [contentRef, contentVisible] = useScrollAnimation({ delay: 150, triggerOnce: true });
+  const [heroContentRef, heroContentVisible] = useScrollAnimation({ delay: 150, triggerOnce: true });
+  const [contentRef, contentVisible] = useScrollAnimation({ delay: 300, triggerOnce: true });
 
   return (
     <div className="page-wrapper">
